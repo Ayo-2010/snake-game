@@ -25,6 +25,7 @@ let apple = { x: 0, y: 0 };
 let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
 let speed = 110;
+let baseSpeed = 110;
 let running = false;
 let paused = false;
 let loopId = null;
@@ -41,6 +42,7 @@ function reset() {
   score = 0;
   growth = 0;
   speed = Number(difficulty.value);
+  baseSpeed = speed;
   scoreEl.textContent = '0';
   speedEl.textContent = '1×';
   placeApple();
@@ -154,7 +156,7 @@ function step() {
 
     if (score % 5 === 0) {
       speed = Math.max(55, speed - 8);
-      speedEl.textContent = `${Math.round(110 / speed * 10) / 10}×`;
+      speedEl.textContent = `${Math.round((baseSpeed / speed) * 10) / 10}×`;
     }
   }
 
@@ -272,6 +274,8 @@ pauseBtn.addEventListener('click', togglePause);
 difficulty.addEventListener('change', () => {
   if (running) {
     speed = Number(difficulty.value);
+    baseSpeed = speed;
+    speedEl.textContent = '1×';
     clearInterval(loopId);
     loopId = setInterval(step, speed);
   }
