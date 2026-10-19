@@ -8,6 +8,7 @@ The classic snake game on HTML canvas.
 - Swipe support on touch devices
 - Speed increases as you grow
 - High score saved in your browser
+- A How to play popup explains the rules
 
 ## Running it
 
