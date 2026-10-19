@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="game">
+  <header class="head">
+    <h1>Snake</h1>
+    <p>Eat the apples. Don't bite yourself.</p>
+  </header>
+
+  <div class="hud">
+    <div class="hud-item"><span>Score</span><strong id="score">0</strong></div>
+    <div class="hud-item"><span>Best</span><strong id="best">0</strong></div>
+    <div class="hud-item"><span>Speed</span><strong id="speed">1×</strong></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="canvas" width="600" height="600"></canvas>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-inner">
+        <div class="overlay-emoji" id="overlayEmoji">🐍</div>
+        <h2 id="overlayTitle">Ready to play?</h2>
+        <p id="overlayText">Use the arrow keys or WASD to move.</p>
+        <button class="btn" id="startBtn">Start game</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="dpad">
+      <button class="dir up" data-dir="up" aria-label="Up">▲</button>
+      <button class="dir left" data-dir="left" aria-label="Left">◀</button>
+      <button class="dir down" data-dir="down" aria-label="Down">▼</button>
+      <button class="dir right" data-dir="right" aria-label="Right">▶</button>
+    </div>
+    <div class="control-info">
+      <button class="btn ghost" id="pauseBtn">Pause</button>
+      <label class="diff">
+        <span>Speed</span>
+        <select id="difficulty">
+          <option value="160">Slow</option>
+          <option value="110" selected>Normal</option>
+          <option value="75">Fast</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
