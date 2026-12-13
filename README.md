@@ -2,6 +2,14 @@
 
 The classic snake game on HTML canvas.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Arrow keys, WASD or on-screen controls
